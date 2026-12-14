@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 admits the unique empty equivalence.",
+      "clause": "permutation_domain",
+      "conclusion": "Finset.univ ranges over each permutation exactly once.",
+      "definitions": "Fang et al. p. 2 takes permutations of [1,n]. Subtracting one gives Fin n and transports each permutation to an equivalence Fin n ≃ Fin n.",
+      "dependencies": "Equiv.Perm (Fin n) and its Fintype from the frozen import.",
+      "hypotheses": "Only the length and the requirement that the map be a permutation enter this domain.",
+      "nonvacuity": "The identity supplies a permutation at every n.",
+      "quantifiers": "Every n ≥ 0 and every permutation of length n.",
+      "scope_and_credit": "All permutations in Fang et al. p. 2 and Remark 1.5 are represented.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values 0, 1, and 2 use explicit branches. The Fin 4 bound restricts the last branch to 3.",
+      "clause": "patterns",
+      "conclusion": "shadedCells gives exactly the four listed cells for every a.",
+      "definitions": "I read the four 12 dot pairs and their shaded cells from the Fang et al. p. 3 PDF vectors. Each R_a matches its Lean branch in the displayed order.",
+      "dependencies": "Fang et al. Remark 1.3 and Definition 2.1, and the increasing-pair test in occursAt.",
+      "hypotheses": "The lower-left corner convention in Definition 2.1 gives the coordinate labels in [0,2]².",
+      "nonvacuity": "Each of the four distinct patterns is represented.",
+      "quantifiers": "For each a in {0,1,2,3}, encoded by Fin 4.",
+      "scope_and_credit": "The four patterns come directly from Remark 1.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and two describe the exterior strips on either coordinate. One describes the interior strip.",
+      "clause": "cell_coordinates",
+      "conclusion": "The two counts yield the cell indexed by its lower-left corner, agreeing with both displayed formulas.",
+      "definitions": "The two indicator sums count selected positions strictly left of r and selected values strictly below σ r.",
+      "dependencies": "Fin n order, permutation injectivity, and the convention of Fang et al. Definition 2.1.",
+      "hypotheses": "For distinct selected and unselected positions, permutation injectivity keeps σ r distinct from both selected values.",
+      "nonvacuity": "An unselected point between the selected positions and above both selected values has coordinates (1,2).",
+      "quantifiers": "The definition applies to each unselected r in each proposed pair and permutation.",
+      "scope_and_credit": "The rank formula specializes the standard mesh-pattern grid to a pair of selected points.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No ordered increasing pair is possible at lengths 0 and 1. The shading check is vacuous at length 2 for the increasing pair.",
+      "clause": "occurrences",
+      "conclusion": "The predicate holds exactly when the pair is one occurrence of p_a.",
+      "definitions": "occursAt conjoins i < j, σ i < σ j, and outside-shading membership for every other point.",
+      "dependencies": "cell and shadedCells, and the occurrence condition in the two papers.",
+      "hypotheses": "Strict increase gives the underlying pattern 12. The two inequalities r ≠ i and r ≠ j exclude exactly the chosen dots.",
+      "nonvacuity": "The increasing permutation of length 2 realizes the predicate for all four shadings.",
+      "quantifiers": "For each proposed pair the shading check ranges over all positions r distinct from both endpoints.",
+      "scope_and_credit": "The definition applies to all permutations of every length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The absence of a pair at n = 0 includes the empty permutation and gives cardinality 1.",
+      "clause": "avoidance_cardinality",
+      "conclusion": "avoiderCount n a equals the cardinality |S_n(p_a)|, or s_(n,0)(p_a) in Fang et al. p. 2.",
+      "definitions": "Negated existence selects precisely the permutations with zero occurrences, and Finset.card counts them.",
+      "dependencies": "occursAt, Finset.univ, Finset.filter, Finset.card, and Fang et al. p. 2.",
+      "hypotheses": "The predicate is evaluated over the complete finite permutation universe at the given n.",
+      "nonvacuity": "At n = 2 the filter retains 21 and removes 12 for each p_a.",
+      "quantifiers": "For each permutation, the filter rejects existence of any pair i,j satisfying occursAt.",
+      "scope_and_credit": "Zhang and Zhao pp. 1–2 likewise define Wilf equivalence using F_n(0).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 0 is included, and a = b gives reflexive equalities.",
+      "clause": "wilf_equivalence",
+      "conclusion": "The exact required equality is asserted at each n, a, and b. The written equidistribution gives this equality at occurrence count zero.",
+      "definitions": "Both sides are the natural-number avoidance cardinalities defined by avoiderCount.",
+      "dependencies": "Fang et al. p. 2 and Remarks 1.3 and 1.5, and Zhang and Zhao Theorem 1.1 with reversal and reverse-complement.",
+      "hypotheses": "Both linguistic versions range over all permutations at each length with the same four patterns.",
+      "nonvacuity": "All six distinct unordered pairs occur in the formula, and the permutation sets are nonempty.",
+      "quantifiers": "∀ (n : ℕ) (a b : Fin 4) covers every length and every pair of indices, including equality of the indices.",
+      "scope_and_credit": "The target is the conjectural Wilf equivalence of Fang et al., Remark 1.5. Zhang and Zhao give the complete solution through the stronger distribution theorem on all permutations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "138308838378e28500dd0c45c99ed8291f0b66b90783cd6c5ce30ce148319d0d",
+  "repository": "lean4human/L4H-20261210-065344-F63E-FangClass69FourPatternWilfEquivalence",
+  "reviewer_operation": "site-review-67FTgvHNPHLRXgbppKmLJbm21AO4HqztMZWxwFDkvBg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source index supplies complete 18-page and 5-page PDFs and both readable transcriptions. All four indexed SHA-256 values match, and fresh text extractions from both PDF bodies match the indexed transcriptions. The PDF title pages give the authors, versions, and dates. The PDF graphics independently supply the pattern dots and shadings. Fang, Fu, Kitaev, Li, Su and Sun, arXiv:2606.14367v1 (12 June 2026), p. 3, Remark 1.5 reads “The only remaining conjectural Wilf-equivalence class is Class 69 given in Remark 1.3.” Remark 1.3 supplies the four diagrams in frozen index order. Page 2 defines Wilf equivalence as equal avoider counts for all n ≥ 0. Fang et al. prove 46 ≤ wilf ≤ 47 in Corollary 1.4 and 105 ≤ dist ≤ 106 in Theorem 1.2. Their concluding remarks on p. 17 state that the last equidistribution would settle both classifications. Zuo-Ru Zhang and Hongkuan Zhao, arXiv:2607.04111v1 (5 July 2026), Theorem 1.1 (p. 2), prove equidistribution of the pictured representatives P = (12,R₃) and Q = (21,R₃). Reversing positions sends Q to p₀ by (x,y) ↦ (2−x,y). Reverse-complement sends p₀ to p₁ and p₂ to p₃ by (x,y) ↦ (2−x,2−y). Each symmetry bijects S_n and transports all occurrences. Transitivity gives all four distributions for every n, and evaluating at y = 0 gives every requested equality of avoidance counts. Zhang and Zhao pp. 2–4 expand F_n(1+z) by subsets of marked occurrences and give the size-preserving bijection by rotating marked paths into stars. Their proof sketches the inverse, which orders the leaves of each marked Q-star by position and reverses the rotation. The resulting complete classification is wilf = 46 and dist = 105, as stated on their p. 2. The frozen README and both admin translations agree on the displayed formulas, hypotheses, and quantifiers. The admin Lean input is byte-identical to frozen Target.lean.",
+  "source_digest": "e306bda5a27659966738d868a1f05deb246a674734cf85440751cadcf4c484b4",
+  "target_id": "proposition"
+}
