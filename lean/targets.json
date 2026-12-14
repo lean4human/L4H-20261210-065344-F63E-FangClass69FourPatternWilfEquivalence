@@ -24,6 +24,30 @@
           "value": "这一等式解决了长度为 $2$ 的网格模式 Wilf 分类中最后一个待定情形。结合推论 1.4 和注记 1.5，得到 $\\mathrm{wilf}=46$。"
         }
       },
+      "review": {
+        "boundary_cases": "The unique empty permutation gives count 1 at n = 0. The unique singleton also gives count 1. At n = 2, the increasing permutation has one occurrence of each pattern and the decreasing permutation avoids all four, so each count is 1.",
+        "correspondence": {
+          "conclusion": "The statement is |S_n(p_a)| = |S_n(p_b)|. In Lean, avoiderCount takes the cardinality of the filtered permutation finset, and wishpool_target_prop asserts equality of those natural numbers.",
+          "correspondence": "The 1-based order on {1,…,n} and the 0-based order on Fin n agree under subtraction of one. This transports positions, values, strict comparisons, every distinguished occurrence, and the full avoidance sets. The cell ranks are already 0-based in both descriptions.",
+          "definitions": "Fang et al. p. 2 defines avoidance and exact occurrence counts. Definition 2.1 on p. 5 labels each shaded unit cell by its bottom-left corner. The Class 69 diagrams give the four R_a, and ranks among the selected positions and values locate each unselected point.",
+          "hypotheses": "The English and Chinese statements both quantify over every integer n ≥ 0 and each pair of indices a,b in {0,1,2,3}. They use all permutations of length n and the same shading and occurrence conditions.",
+          "reviewer": "site-review-67FTgvHNPHLRXgbppKmLJbm21AO4HqztMZWxwFDkvBg",
+          "scope": "Fang et al. explicitly state the four-pattern Wilf claim in Remark 1.5. It ranges over all permutations. Their concluding Conjecture 1 on p. 17 concerns equidistribution on involutions as a separate claim. Zuo-Ru Zhang and Hongkuan Zhao, arXiv:2607.04111v1 (5 July 2026), Theorem 1.1 (p. 2), prove equidistribution of the pictured representatives P = (12,R₃) and Q = (21,R₃). Reversing positions sends Q to p₀ by (x,y) ↦ (2−x,y). Reverse-complement sends p₀ to p₁ and p₂ to p₃ by (x,y) ↦ (2−x,2−y). Each symmetry bijects S_n and transports all occurrences. Transitivity gives all four distributions for every n, and evaluating at y = 0 gives every requested equality of avoidance counts.",
+          "source_statement": "Fang, Fu, Kitaev, Li, Su and Sun, arXiv:2606.14367v1 (12 June 2026), p. 3, Remark 1.5 reads “The only remaining conjectural Wilf-equivalence class is Class 69 given in Remark 1.3.” Remark 1.3 supplies the four diagrams in frozen index order. Page 2 defines Wilf equivalence as equal avoider counts for all n ≥ 0."
+        },
+        "dependencies": "Fang et al. pp. 2–3 and Definition 2.1 provide the source definitions and claim. The Lean file imports Mathlib.Data.Fintype.Perm for enumeration of finite permutations. Zhang and Zhao supply a written proof via marked occurrences and the elementary pattern symmetries.",
+        "domains": "n ranges over Nat. Both indices independently range over Fin 4. Every position and value ranges over Fin n and σ ranges over all Equiv.Perm (Fin n). The coordinate ranks run from 0 to 2.",
+        "evidence": {
+          "audit_sha256": "096bd659df92a57b83814eb3eca83a0ff9a95caffed1a91d1dd1bda8d9f61889",
+          "owner_pull_request": 1,
+          "proposal_sha256": "138308838378e28500dd0c45c99ed8291f0b66b90783cd6c5ce30ce148319d0d"
+        },
+        "nonvacuity": "The permutation domains are nonempty at all lengths. At n = 2 the avoidance filter includes the decreasing permutation and excludes the increasing one. All six unordered distinct pairs of the four indices are covered by independent universal binders.",
+        "preparer": "site-publication-6adf8685b3b3a13ded078f0de9323fe5744c02d2",
+        "reviewer": "site-review-67FTgvHNPHLRXgbppKmLJbm21AO4HqztMZWxwFDkvBg",
+        "source_sha256": "e306bda5a27659966738d868a1f05deb246a674734cf85440751cadcf4c484b4",
+        "target_digest": "01231f4ea796ed32796b9cc65279c36e0284df4e1c507aea736464640ca08ec5"
+      },
       "source": {
         "authors": [
           "Qi Fang",
@@ -39,7 +63,7 @@
         "revision": "6adf8685b3b3a13ded078f0de9323fe5744c02d2",
         "sha256": "e306bda5a27659966738d868a1f05deb246a674734cf85440751cadcf4c484b4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "01231f4ea796ed32796b9cc65279c36e0284df4e1c507aea736464640ca08ec5"
     }
   }
